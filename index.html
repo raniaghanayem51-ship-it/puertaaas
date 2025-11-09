@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="gl">
+<head>
+    <meta charset="UTF-8">
+    <title>CEIP MANUEL SUEIRO - Mural Animado de 9 Portas</title>
+    <style>
+        /* ======================================= */
+        /* === ESTILOS BASE E CONTENEDOR (Igual) === */
+        /* ======================================= */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e3f2fd; /* Azul Suave (fondo de colegio) */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            color: #263238;
+        }
+
+        h1 {
+            color: #0d47a1;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            font-size: 2.2em;
+        }
+
+        .school-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+            gap: 30px;
+            width: 90%;
+            max-width: 950px;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ======================================= */
+        /* === ESTILOS DE LAS PUERTAS === */
+        /* ======================================= */
+        .door {
+            background: linear-gradient(to bottom, #795548, #5d4037); /* Madera */
+            color: white;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 8px solid #a1887f; /* Marco de la puerta */
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            font-size: 1.1em;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        .door:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        }
+        
+        /* Identificadores de Curso */
+        .door-label {
+            position: absolute;
+            top: 15px;
+            padding: 5px 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .door-content {
+            margin-top: 20px;
+            font-size: 4em;
+            line-height: 1;
+        }
+
+        /* Distinción por ciclo */
+        .ei .door-label { background: #4caf50; } /* Infantil - Verde */
+        .ep .door-label { background: #1976d2; } /* Primaria - Azul */
+        
+        /* Decoración de la Puerta de 5º EI (Higiene) */
+        .door-hygiene {
+            background: linear-gradient(to bottom, #8d6e63, #6d4c41);
+        }
+        
+        .hygiene-decoration {
+            position: absolute;
+            font-size: 1.8em;
+            opacity: 0.8;
+            animation: float 4s infinite alternate ease-in-out;
+        }
+        
+        #h1 { top: 5%; left: 5%; }
+        #h2 { bottom: 10%; right: 15%; animation-delay: 1s; }
+        #h3 { top: 70%; left: 10%; animation-delay: 2s; }
+        #h4 { top: 30%; right: 5%; animation-delay: 0.5s; }
+
+        @keyframes float {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-5px); }
+        }
+
+        /* ======================================= */
+        /* === ESTILOS MODAL Y ANIMACIÓN ESPECÍFICA EI 5 ANOS === */
+        /* ======================================= */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.7); }
+        .modal-content { 
+            background-color: #fff; 
+            margin: 10% auto; 
+            padding: 30px; 
+            width: 80%; 
+            max-width: 600px; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5); 
+            animation: fadeIn 0.4s;
+            color: #333;
+        }
+        
+        /* Estilos específicos para el contenido de 5º EI */
+        .modal-content.ei5-content {
+            background: linear-gradient(to bottom right, #f8fcf5, #e0f2f1); /* Fondo claro para hixiene */
+            border: 4px solid #009688;
+        }
+
+        .animated-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px 0;
+            border-top: 1px dashed #ccc;
+            margin-top: 15px;
+        }
+
+        .child-icon, .hygiene-item {
+            font-size: 3em;
+            transition: transform 0.5s;
+        }
+
+        /* Animación para niños (Moverse al entrar) */
+        .child-icon {
+            animation: wave 1.5s infinite alternate;
+        }
+        
+        /* Animación para objetos de higiene (Flotar o Moverse) */
+        .hygiene-item {
+            animation: bubble 2s infinite ease-in-out;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+
+        @keyframes wave {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-5px) rotate(-3deg); }
+        }
+        
+        @keyframes bubble {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .close { color: #aaa; float: right; font-size: 28px; font-weight: bold; }
+        .close:hover, .close:focus { color: #f44336; text-decoration: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>CEIP MANUEL SUEIRO - PORTAS INTERACTIVAS ANIMADAS 🌟</h1>
+    <p style="color: #555; font-style: italic;">Fai clic en cada porta para ver os detalles do curso. Mira a de 5º EI!</p>
+
+    <div class="school-container">
+        
+        <div class="door ei" data-class="ei4">
+            <span class="door-label">4º EI</span>
+            <span class="door-content">👶</span>
+        </div>
+        
+        <div class="door ei door-hygiene" data-class="ei5">
+            <span class="door-label">5º EI</span>
+            <span class="hygiene-decoration" id="h1">🧼</span>
+            <span class="hygiene-decoration" id="h2">🧴</span>
+            <span class="hygiene-decoration" id="h3">🧻</span>
+            <span class="hygiene-decoration" id="h4">💦</span>
+            <span class="door-content" style="font-size: 3em;">👧👦</span>
+        </div>
+
+        <div class="door ei" data-class="ei6">
+            <span class="door-label">6º EI</span>
+            <span class="door-content">🎨</span>
+        </div>
+
+        <div class="door ep" data-class="ep1">
+            <span class="door-label">1º EP</span>
+            <span class="door-content">📘</span>
+        </div>
+        <div class="door ep" data-class="ep2">
+            <span class="door-label">2º EP</span>
+            <span class="door-content">📙</span>
+        </div>
+        <div class="door ep" data-class="ep3">
+            <span class="door-label">3º EP</span>
+            <span class="door-content">📗</span>
+        </div>
+        <div class="door ep" data-class="ep4">
+            <span class="door-label">4º EP</span>
+            <span class="door-content">💻</span>
+        </div>
+        <div class="door ep" data-class="ep5">
+            <span class="door-label">5º EP</span>
+            <span class="door-content">🔬</span>
+        </div>
+        <div class="door ep" data-class="ep6">
+            <span class="door-label">6º EP</span>
+            <span class="door-content">🎓</span>
+        </div>
+
+    </div>
+
+    <div id="activityModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="modal-title"></h2>
+        <div id="modal-detail"></div>
+      </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('activityModal');
+            const modalContent = document.querySelector('.modal-content');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDetail = document.getElementById('modal-detail');
+            const closeBtn = document.querySelector('.close');
+            const doors = document.querySelectorAll('.door');
+
+            // --- Base de datos de Contenidos (Corregida: 4º, 5º, 6º EI) ---
+            const doorData = {
+                'ei4': { // AULA DE INICIO
+                    title: "Aula 4º EI: Exploración e Xogo 🧸",
+                    detail: "Benvidos aos cativos de catro anos. A nosa aula céntrase na adaptación, o xogo simbólico e a estimulación sensorial. Énfase nos recunchos e nas rutinas de socialización."
+                },
+                'ei5': { // AULA ESPECÍFICA DE HIXIENE E NEE (ANIMADA)
+                    title: "Aula 5º EI: Hixiene, Rutinas e NEE 🧼🧠",
+                    // Contido animado e detallado
+                    detail: `
+                        <p>Detalles da aula: 13 cativos (9 nenos / 4 nenas). Recuncho de hixiene ben equipado (lavabo con taburete, xabón, toallitas).</p>
+                        <p style="font-weight: bold; color: #d32f2f;">Alumnado con NEE: Nena con retraso madurativo e epilepsia, e neno con TEA. Énfase en rutinas e autoestima.</p>
+                        <div class="animated-content">
+                            <span class="child-icon">👦</span>
+                            <span class="hygiene-item">💦</span>
+                            <span class="child-icon">👧</span>
+                            <span class="hygiene-item">🧼</span>
+                            <span class="child-icon">👦</span>
+                        </div>
+                        <p style="text-align: center; margin-top: 10px; font-style: italic;">Mira como os nenos se preparan para lavarse as mans!</p>
+                    `,
+                    isAnimated: true
+                },
+                'ei6': { // AULA DE PREPARACIÓN PARA PRIMARIA
+                    title: "Aula 6º EI: Creatividade e Iniciación 🎨",
+                    detail: "Fomentamos a creatividade, a psicomotricidade fina e a preparación para a Primaria. Traballamos por recunchos e proxectos, iniciando as primeiras bases de lectura/escritura."
+                },
+                // As aulas de Primaria (EP) seguen iguais
+                'ep1': {
+                    title: "1º EP: Iniciación Lectora e Escritora 📚",
+                    detail: "Benvidos á Primaria! Foco principal no desenvolvemento da lectura e escritura, e a adaptación ao traballo individual e en proxecto."
+                },
+                'ep2': {
+                    title: "2º EP: Consolidación e Matemáticas 🧮",
+                    detail: "Consolidamos as aprendizaxes fundamentais e introducimos conceptos matemáticos máis complexos de forma lúdica. Moita actividade física no pavillón!"
+                },
+                'ep3': {
+                    title: "3º EP: Proxectos e Idiomas 🌍",
+                    detail: "Iniciamos proxectos interdisciplinares máis longos. Énfase no inglés e nas primeiras buscas de información."
+                },
+                'ep4': {
+                    title: "4º EP: Competencia Dixital 🖥️",
+                    detail: "Aula orientada á autonomía dixital. Uso da aula informática para traballos e presentacións. Prepáranse para as visitas culturais (Teatro, Viaqua)."
+                },
+                'ep5': {
+                    title: "5º EP: STEAM e Investigación 🔬",
+                    detail: "Foco en proxectos STEAM. Utilización de Innova-Lab para impresión 3D e investigacións científicas. Preparación para o cambio de ciclo."
+                },
+                'ep6': {
+                    title: "6º EP: Fin de Etapa e Liderado 🎓",
+                    detail: "Os alumnos maiores. Traballan o liderado, a solidariedade (visitas de doazóns) e a consolidación de todas as competencias adquiridas para o paso ao ensino secundario."
+                }
+            };
+            // --- Fin da base de datos ---
+
+            doors.forEach(door => {
+                door.addEventListener('click', () => {
+                    const classKey = door.getAttribute('data-class');
+                    const data = doorData[classKey];
+                    
+                    if (data) {
+                        // Limpar clases anteriores
+                        modalContent.classList.remove('ei5-content');
+                        
+                        if (data.isAnimated) {
+                            modalContent.classList.add('ei5-content');
+                            modalTitle.innerHTML = data.title; 
+                            modalDetail.innerHTML = data.detail; 
+                        } else {
+                            // Para o resto das portas
+                            modalTitle.textContent = data.title;
+                            modalDetail.textContent = data.detail;
+                        }
+                        
+                        modal.style.display = 'block';
+                    }
+                });
+            });
+
+            // Cerrar la modal con el botón "x"
+            closeBtn.onclick = function() {
+                modal.style.display = 'none';
+            }
+
+            // Cerrar la modal al hacer clic fuera
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
